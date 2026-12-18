@@ -1,6 +1,6 @@
 # 圣诞见 · Book Jonny Time
 
-广州时间（`Asia/Shanghai`，UTC+8）：2026 年 12 月 22 日至 2027 年 1 月 3 日，每天中午 12:00–15:00、下午 15:00–18:00、晚上 18:00–21:00，共 39 个时段。静态页面无需构建，可部署到 GitHub Pages。
+广州时间（`Asia/Shanghai`，UTC+8）：2026 年 12 月 23 日至 2027 年 1 月 3 日，每天中午 12:00–15:00、下午 15:00–18:00、晚上 18:00–21:00，共 36 个时段。静态页面无需构建，可部署到 GitHub Pages。
 
 ## 当前状态
 
@@ -12,7 +12,7 @@
 
 ## 接入 Supabase 并发布（已完成，供重建参考）
 
-1. 在 [Supabase](https://supabase.com/dashboard) 创建项目（免费方案即可）。使用项目所有者身份，在 **SQL Editor** 新建查询，完整运行 [`supabase/schema.sql`](supabase/schema.sql) 一次。脚本同时建立 39 个时段、匿名预约函数、访问控制和 Realtime 发布项。不要将 `jonny_private` 添加到 API 暴露架构或 Realtime publication。
+1. 在 [Supabase](https://supabase.com/dashboard) 创建项目（免费方案即可）。使用项目所有者身份，在 **SQL Editor** 新建查询，完整运行 [`supabase/schema.sql`](supabase/schema.sql) 一次。脚本同时建立 36 个时段、匿名预约函数、访问控制和 Realtime 发布项。不要将 `jonny_private` 添加到 API 暴露架构或 Realtime publication。
 2. 在项目 **Connect / API Keys** 页面复制 **Project URL** 和浏览器可用的 **Publishable key**（也可用旧版 `anon` key），填入 [`config.js`](config.js) 的两项。**禁止填入 `service_role` 或 Secret key**：前端文件和仓库都是公开的。
 3. 本地刷新并在两个标签页打开。确认页面已退出 DEMO、能读取时段且预约后另一个标签页会更新。可以用测试预约验证，再通过下方的 SQL 释放该时段。测试时段必须尚未开始。
 4. 确认当前凭据指向个人帐号 `OOOOrangeJuice`，再将文件推到其公开仓库 `book-jonny-time` 的 `main` 分支。在仓库 **Settings → Pages** 中选 **Deploy from a branch → main → /(root)** 并保存。等待 Pages 部署，然后打开显示的 HTTPS 链接再试一次。没有 Supabase 配置时，发布的页面仍然只是 DEMO，不要把它当作正式预约入口。

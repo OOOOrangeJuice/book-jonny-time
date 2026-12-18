@@ -36,8 +36,8 @@ function elem(tag, text, className) {
   return node;
 }
 
-for (let offset = 0; offset < 13; offset++) {
-  const date = new Date(Date.UTC(2026, 11, 22 + offset));
+for (let offset = 0; offset < 12; offset++) {
+  const date = new Date(Date.UTC(2026, 11, 23 + offset));
   const day = date.toISOString().slice(0, 10);
   const card = elem("article", "", "day");
   const heading = elem("h3", day.slice(5).replace("-", "/"));

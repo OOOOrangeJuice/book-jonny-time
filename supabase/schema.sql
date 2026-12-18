@@ -5,14 +5,14 @@ revoke all on schema jonny_private from public, anon, authenticated;
 
 create table public.jonny_slots (
   slot_id text primary key check (
-    (slot_id collate "C") ~ '^(2026-12-(2[2-9]|3[01])|2027-01-0[1-3])-(noon|pm|eve)$'
+    (slot_id collate "C") ~ '^(2026-12-(2[3-9]|3[01])|2027-01-0[1-3])-(noon|pm|eve)$'
   ),
   booked boolean not null default false
 );
 
 insert into public.jonny_slots (slot_id)
-select to_char(date '2026-12-22' + day_offset, 'YYYY-MM-DD') || '-' || period
-from generate_series(0, 12) as dates(day_offset)
+select to_char(date '2026-12-23' + day_offset, 'YYYY-MM-DD') || '-' || period
+from generate_series(0, 11) as dates(day_offset)
 cross join (values ('noon'), ('pm'), ('eve')) as periods(period);
 
 create table jonny_private.bookings (
