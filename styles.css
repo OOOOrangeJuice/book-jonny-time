@@ -57,6 +57,10 @@ button:disabled { cursor: default; }
 .slot-state { font-size: .8125rem; font-weight: 700; }
 .slot[data-state="open"] .slot-state { color: var(--cp-accent); }
 .slot[data-state="closed"] .slot-state { color: var(--cp-text-soft); }
+.slot[data-state="taken"], .slot[data-state="expired"] {
+  background: linear-gradient(to top right, transparent calc(50% - .75px), var(--cp-border-strong) calc(50% - .75px), var(--cp-border-strong) calc(50% + .75px), transparent calc(50% + .75px)), var(--cp-surface-soft);
+}
+.slot[data-state="taken"] :is(span, time), .slot[data-state="expired"] :is(span, time) { color: var(--cp-border-strong); font-weight: 400; }
 footer { margin-top: 24px; font-size: .875rem; }
 dialog { width: min(100% - 32px, 440px); max-height: calc(100% - 32px); padding: 24px; color: var(--cp-text); background: var(--cp-surface); border: 1px solid var(--cp-border); border-radius: 16px; box-shadow: var(--cp-shadow); }
 dialog::backdrop { background: var(--cp-overlay); }

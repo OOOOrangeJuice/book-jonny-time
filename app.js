@@ -72,7 +72,7 @@ function render() {
     const canBook = available && !expired && !taken;
     const text = expired ? "已过期" : taken ? "已约" : available ? "空闲" : "待确认";
     slot.button.disabled = !canBook;
-    slot.button.dataset.state = canBook ? "open" : "closed";
+    slot.button.dataset.state = canBook ? "open" : expired ? "expired" : taken ? "taken" : "closed";
     slot.button.setAttribute("aria-label", `${slot.summary}，${text}`);
     slot.status.textContent = text;
   }
