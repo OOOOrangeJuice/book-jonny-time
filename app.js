@@ -2,14 +2,15 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
 
 const demo = !SUPABASE_URL.trim() && !SUPABASE_ANON_KEY.trim();
 const periods = [
-  { key: "pm", label: "下午", start: "14:00", end: "17:00" },
+  { key: "noon", label: "中午", start: "12:00", end: "15:00" },
+  { key: "pm", label: "下午", start: "15:00", end: "18:00" },
   { key: "eve", label: "晚上", start: "18:00", end: "21:00" },
 ];
 const holidays = { "2026-12-24": "平安夜", "2026-12-25": "圣诞节", "2027-01-01": "元旦" };
 const formatter = new Intl.DateTimeFormat("zh-CN", {
   weekday: "long", timeZone: "Asia/Shanghai",
 });
-const storageKey = "book-jonny-time-demo-2026-v1";
+const storageKey = "book-jonny-time-demo-2026-v2";
 const $ = (id) => document.getElementById(id);
 const dialog = $("booking");
 const form = $("booking-form");

@@ -5,7 +5,7 @@ revoke all on schema jonny_private from public, anon, authenticated;
 
 create table public.jonny_slots (
   slot_id text primary key check (
-    (slot_id collate "C") ~ '^(2026-12-(2[1-9]|3[01])|2027-01-0[1-3])-(pm|eve)$'
+    (slot_id collate "C") ~ '^(2026-12-(2[1-9]|3[01])|2027-01-0[1-3])-(noon|pm|eve)$'
   ),
   booked boolean not null default false
 );
@@ -13,7 +13,7 @@ create table public.jonny_slots (
 insert into public.jonny_slots (slot_id)
 select to_char(date '2026-12-21' + day_offset, 'YYYY-MM-DD') || '-' || period
 from generate_series(0, 13) as dates(day_offset)
-cross join (values ('pm'), ('eve')) as periods(period);
+cross join (values ('noon'), ('pm'), ('eve')) as periods(period);
 
 create table jonny_private.bookings (
   slot_id text primary key references public.jonny_slots (slot_id),
@@ -70,7 +70,11 @@ begin
 
   v_starts_at := (
     left(p_slot_id, 10)::date
-    + case when right(p_slot_id, 3) = '-pm' then time '14:00' else time '18:00' end
+    + case split_part(p_slot_id, '-', 4)
+        when 'noon' then time '12:00'
+        when 'pm' then time '15:00'
+        else time '18:00'
+      end
   ) at time zone 'Asia/Shanghai';
   if v_starts_at <= clock_timestamp() then
     return 'expired';
