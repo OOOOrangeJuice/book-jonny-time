@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="圣诞假期在广州见！选一个下午或晚上，约 Jonny 聚一聚。">
+  <title>圣诞见 · Book Jonny Time</title>
+  <script>
+    (() => {
+      const param = new URLSearchParams(window.location.search).get("clawpilotTheme");
+      const theme =
+        param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --cp-bg: #f7f4ef;
+      --cp-bg-elevated: #fcfbf8;
+      --cp-surface: #ffffff;
+      --cp-surface-soft: #f5f5f5;
+      --cp-border: #dedede;
+      --cp-border-strong: #919191;
+      --cp-text: #242424;
+      --cp-text-muted: #5c5c5c;
+      --cp-text-soft: #6f6f6f;
+      --cp-accent: #b11f4b;
+      --cp-accent-hover: #9a1a41;
+      --cp-accent-soft: rgba(177, 31, 75, 0.08);
+      --cp-accent-fg: #ffffff;
+      --cp-success: #16a34a;
+      --cp-danger: #dc2626;
+      --cp-warning: #f59e0b;
+      --cp-link: #0078d4;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+      --cp-overlay: rgba(255, 255, 255, 0.8);
+      --cp-panel: rgba(255, 255, 255, 0.86);
+      --cp-panel-strong: rgba(255, 255, 255, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.55);
+      --cp-highlight: rgba(177, 31, 75, 0.12);
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --cp-bg: #3d3b3a;
+      --cp-bg-elevated: #343231;
+      --cp-surface: #292929;
+      --cp-surface-soft: #2e2e2e;
+      --cp-border: #474747;
+      --cp-border-strong: #5f5f5f;
+      --cp-text: #dedede;
+      --cp-text-muted: #919191;
+      --cp-text-soft: #b0b0b0;
+      --cp-accent: #fd8ea1;
+      --cp-accent-hover: #fb7b91;
+      --cp-accent-soft: rgba(253, 142, 161, 0.14);
+      --cp-accent-fg: #1a1a1a;
+      --cp-success: #4ade80;
+      --cp-danger: #f87171;
+      --cp-warning: #fbbf24;
+      --cp-link: #4da6ff;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+      --cp-overlay: rgba(41, 41, 41, 0.88);
+      --cp-panel: rgba(41, 41, 41, 0.72);
+      --cp-panel-strong: rgba(41, 41, 41, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.04);
+      --cp-highlight: rgba(253, 142, 161, 0.12);
+    }
+  </style>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">BOOK JONNY TIME <span aria-hidden="true">/</span> 广州</p>
+        <h1>圣诞见<span>。</span></h1>
+        <p class="intro">好久不见！圣诞假期我在广州。挑一个下午或晚上，见个面、聊聊天。</p>
+        <p class="dates">2026.12.21 – 2027.01.03 <span>广州时间 · UTC+8</span></p>
+      </div>
+      <svg class="ornament" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+        <circle cx="80" cy="80" r="73" stroke="currentColor" stroke-dasharray="2 7"/>
+        <circle cx="80" cy="80" r="60" stroke="currentColor" opacity=".35"/>
+        <path d="M80 27v106M27 80h106M43 43l74 74m0-74-74 74M69 41l11 12 11-12m-22 78 11-12 11 12M41 69l12 11-12 11m78-22-12 11 12 11M48 61h13V48m38 64V99h13m0-38H99V48M61 112V99H48" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </header>
+    <noscript><p class="notice">请启用 JavaScript 后查看时段。</p></noscript>
+    <p id="connection" class="notice" role="status">正在加载时段…</p>
+    <section aria-labelledby="schedule-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE SCHEDULE</p>
+          <h2 id="schedule-title">选一个时段</h2>
+        </div>
+        <p class="muted">所有时段均为广州时间（Asia/Shanghai）</p>
+      </div>
+      <p id="feedback" class="notice" role="status" hidden></p>
+      <button id="resume" class="quiet resume" type="button" hidden>继续确认上一笔预约</button>
+      <div id="schedule" class="schedule"></div>
+    </section>
+    <footer>每个时段只接受一组预约。需要变更或取消，请直接联系 Jonny。</footer>
+  </main>
+  <dialog id="booking" aria-labelledby="booking-title" aria-describedby="selected-slot">
+    <form id="booking-form">
+      <div class="dialog-heading">
+        <h2 id="booking-title">预约这个时段</h2>
+        <button id="close" type="button" class="quiet" aria-label="关闭预约表单">关闭</button>
+      </div>
+      <p id="selected-slot" class="muted"></p>
+      <label for="name">你的名字</label>
+      <input id="name" name="name" required maxlength="60" autocomplete="name" autofocus>
+      <label for="note">备注或联系方式 <span class="muted">（选填）</span></label>
+      <textarea id="note" name="note" maxlength="160" rows="2"></textarea>
+      <div class="trap" inert aria-hidden="true">
+        <label for="website">网站</label>
+        <input id="website" name="website" tabindex="-1" autocomplete="off" maxlength="200">
+      </div>
+      <p id="privacy" class="muted fine-print">名字和备注仅供 Jonny 查看，不会显示在日程里。</p>
+      <p id="form-status" role="status" hidden></p>
+      <button id="submit" class="primary" type="submit">确认预约</button>
+    </form>
+  </dialog>
+</body>
+</html>
