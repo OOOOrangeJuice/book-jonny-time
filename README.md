@@ -2,11 +2,15 @@
 
 广州时间（`Asia/Shanghai`，UTC+8）：2026 年 12 月 21 日至 2027 年 1 月 3 日，每天中午 12:00–15:00、下午 15:00–18:00、晚上 18:00–21:00，共 42 个时段。静态页面无需构建，可部署到 GitHub Pages。
 
+## 当前状态
+
+已连接真实数据库：Supabase 项目 `book-jonny-time`（新加坡 `ap-southeast-1`，免费方案）。控制台：<https://supabase.com/dashboard/project/uazjcxcnoxeqmlkyjxmn>。线上地址：<https://oooorangejuice.github.io/book-jonny-time/>。免费项目长时间无人访问会被暂停，届时在控制台点 **Restore** 即可。
+
 ## 本地预览
 
-在项目目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，打开 <http://127.0.0.1:8000/>。`config.js` 两项都留空时，页面明确显示 **DEMO**。用同一浏览器的两个标签页预览同步效果；模拟预约只保存时段 ID，不保存名字或备注，也不会为任何人留位。需要重置时，从该站点的浏览器存储中移除 `book-jonny-time-demo-2026-v2`。模拟预约需要浏览器支持 Web Locks；不支持时仍可浏览日程。
+在项目目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，打开 <http://127.0.0.1:8000/>。当前 `config.js` 已填好，本地预览也会写入**真实数据库**。如需只看 DEMO，临时把 `config.js` 两项改回空字符串（不要提交）；两项都留空时，页面明确显示 **DEMO**。用同一浏览器的两个标签页预览同步效果；模拟预约只保存时段 ID，不保存名字或备注，也不会为任何人留位。需要重置时，从该站点的浏览器存储中移除 `book-jonny-time-demo-2026-v2`。模拟预约需要浏览器支持 Web Locks；不支持时仍可浏览日程。
 
-## 接入 Supabase 并发布
+## 接入 Supabase 并发布（已完成，供重建参考）
 
 1. 在 [Supabase](https://supabase.com/dashboard) 创建项目（免费方案即可）。使用项目所有者身份，在 **SQL Editor** 新建查询，完整运行 [`supabase/schema.sql`](supabase/schema.sql) 一次。脚本同时建立 42 个时段、匿名预约函数、访问控制和 Realtime 发布项。不要将 `jonny_private` 添加到 API 暴露架构或 Realtime publication。
 2. 在项目 **Connect / API Keys** 页面复制 **Project URL** 和浏览器可用的 **Publishable key**（也可用旧版 `anon` key），填入 [`config.js`](config.js) 的两项。**禁止填入 `service_role` 或 Secret key**：前端文件和仓库都是公开的。
